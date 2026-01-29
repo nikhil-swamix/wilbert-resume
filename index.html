@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>William Gilbert | Senior Software Engineer</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+            :root {
+                --primary: #2563eb;
+                --primary-dark: #1d4ed8;
+                --secondary: #0f172a;
+                --light: #f8fafc;
+                --gray: #64748b;
+                --gray-light: #e2e8f0;
+                --accent: #3b82f6;
+                --success: #10b981;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            }
+
+            body {
+                line-height: 1.6;
+                color: #333;
+                background-color: #f9fafb;
+                scroll-behavior: smooth;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            /* Header & Navigation */
+            header {
+                background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%);
+                color: white;
+                padding: 2rem 0;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+
+            .header-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+            }
+
+            .logo i {
+                margin-right: 10px;
+                color: var(--accent);
+            }
+
+            nav ul {
+                display: flex;
+                list-style: none;
+            }
+
+            nav ul li {
+                margin-left: 2rem;
+            }
+
+            nav ul li a {
+                color: white;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.3s;
+            }
+
+            nav ul li a:hover {
+                color: var(--accent);
+            }
+
+            /* Hero Section */
+            .hero {
+                padding: 4rem 0;
+                background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+                border-bottom: 1px solid var(--gray-light);
+            }
+
+            .hero-content {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .hero-text {
+                flex: 1;
+                min-width: 300px;
+                padding-right: 2rem;
+            }
+
+            .hero-image {
+                flex: 0 0 300px;
+                text-align: center;
+            }
+
+            .hero-image img {
+                max-width: 100%;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+
+            h1 {
+                font-size: 2.8rem;
+                margin-bottom: 1rem;
+                color: var(--secondary);
+            }
+
+            .tagline {
+                font-size: 1.4rem;
+                color: var(--gray);
+                margin-bottom: 1.5rem;
+            }
+
+            .highlight {
+                color: var(--primary);
+                font-weight: 600;
+            }
+
+            .btn {
+                display: inline-block;
+                background-color: var(--primary);
+                color: white;
+                padding: 0.8rem 1.8rem;
+                border-radius: 5px;
+                text-decoration: none;
+                font-weight: 600;
+                transition: background-color 0.3s;
+                border: none;
+                cursor: pointer;
+            }
+
+            .btn:hover {
+                background-color: var(--primary-dark);
+            }
+
+            .btn-secondary {
+                background-color: transparent;
+                border: 2px solid var(--primary);
+                color: var(--primary);
+                margin-left: 1rem;
+            }
+
+            .btn-secondary:hover {
+                background-color: var(--primary);
+                color: white;
+            }
+
+            /* Sections */
+            section {
+                padding: 4rem 0;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+                margin-bottom: 2rem;
+                color: var(--secondary);
+                position: relative;
+                padding-bottom: 0.5rem;
+            }
+
+            h2:after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 60px;
+                height: 4px;
+                background-color: var(--primary);
+                border-radius: 2px;
+            }
+
+            h3 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                color: var(--secondary);
+            }
+
+            .section-intro {
+                font-size: 1.2rem;
+                margin-bottom: 2rem;
+                color: var(--gray);
+            }
+
+            /* Experience Cards */
+            .experience-card {
+                background-color: white;
+                border-radius: 8px;
+                padding: 2rem;
+                margin-bottom: 2rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                border-left: 4px solid var(--primary);
+                transition: transform 0.3s;
+            }
+
+            .experience-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .exp-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .exp-title {
+                font-size: 1.4rem;
+                font-weight: 700;
+                color: var(--secondary);
+            }
+
+            .exp-company {
+                color: var(--primary);
+                font-weight: 600;
+            }
+
+            .exp-date {
+                background-color: var(--gray-light);
+                padding: 0.3rem 0.8rem;
+                border-radius: 20px;
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: var(--secondary);
+            }
+
+            .exp-location {
+                color: var(--gray);
+                margin-top: 0.3rem;
+            }
+
+            .exp-details ul {
+                list-style-type: none;
+                margin-top: 1rem;
+            }
+
+            .exp-details li {
+                margin-bottom: 0.8rem;
+                padding-left: 1.5rem;
+                position: relative;
+            }
+
+            .exp-details li:before {
+                content: '▸';
+                color: var(--primary);
+                position: absolute;
+                left: 0;
+            }
+
+            /* Skills Grid */
+            .skills-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+
+            .skill-category {
+                background-color: white;
+                border-radius: 8px;
+                padding: 1.5rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+
+            .skill-category h4 {
+                margin-bottom: 1rem;
+                color: var(--primary);
+                display: flex;
+                align-items: center;
+            }
+
+            .skill-category h4 i {
+                margin-right: 10px;
+            }
+
+            .skill-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .skill-tag {
+                background-color: var(--gray-light);
+                padding: 0.4rem 0.8rem;
+                border-radius: 20px;
+                font-size: 0.9rem;
+                font-weight: 500;
+            }
+
+            .skill-tag.primary {
+                background-color: #dbeafe;
+                color: var(--primary);
+            }
+
+            /* How I Help Clients */
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+
+            .service-card {
+                background-color: white;
+                border-radius: 8px;
+                padding: 2rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s;
+            }
+
+            .service-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .service-icon {
+                font-size: 2.5rem;
+                color: var(--primary);
+                margin-bottom: 1.5rem;
+            }
+
+            .service-card h3 {
+                margin-bottom: 1rem;
+            }
+
+            /* Technical Specialties */
+            .specialties {
+                background-color: var(--light);
+                border-radius: 8px;
+                padding: 2rem;
+                margin-top: 2rem;
+            }
+
+            .specialty-item {
+                margin-bottom: 1.5rem;
+                padding-bottom: 1.5rem;
+                border-bottom: 1px solid var(--gray-light);
+            }
+
+            .specialty-item:last-child {
+                border-bottom: none;
+                margin-bottom: 0;
+                padding-bottom: 0;
+            }
+
+            .specialty-header {
+                display: flex;
+                align-items: center;
+                margin-bottom: 0.5rem;
+            }
+
+            .specialty-icon {
+                color: var(--primary);
+                margin-right: 10px;
+                font-size: 1.2rem;
+            }
+
+
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                .header-content {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                nav ul {
+                    margin-top: 1.5rem;
+                    justify-content: center;
+                }
+
+                nav ul li {
+                    margin: 0 0.8rem;
+                }
+
+                .hero-content {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .hero-text {
+                    padding-right: 0;
+                    margin-bottom: 2rem;
+                }
+
+                h1 {
+                    font-size: 2.2rem;
+                }
+
+                .tagline {
+                    font-size: 1.2rem;
+                }
+
+                .exp-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .exp-date {
+                    margin-top: 0.5rem;
+                }
+
+                .services-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* Print Styles */
+            @media print {
+
+                nav,
+                .btn {
+                    display: none;
+                }
+
+                .experience-card,
+                .service-card,
+                .skill-category {
+                    box-shadow: none;
+                    border: 1px solid #ddd;
+                }
+
+                section {
+                    padding: 1rem 0;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- Header & Navigation -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-code"></i>
+                        William Gilbert
+                    </div>
+                    <nav>
+                        <ul>
+                            <li><a href="#services">How I Help</a></li>
+                            <li><a href="#specialties">Specialties</a></li>
+                            <li><a href="#experience">Experience</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>William Gilbert</h1>
+                        <p class="tagline">Fullstack AI Engineer III , Outcomes engineer</p>
+                        <p>Results-driven engineering leader who transforms complex technical challenges into measurable business outcomes. Expertise in founding AI departments from scratch, scaling teams to 8 developers, and delivering products used by 4,200+ enterprise users.</p>
+                        <p>Specialized in reducing AI infrastructure costs by 75%, cutting operational latency by 90%, and delivering 10x faster development cycles through intelligent automation. I build systems that don't just work they drive efficiency, revenue, and competitive advantage.</p>
+                        <div style="margin-top: 2rem;">
+                            <a href="#services" class="btn">How I Can Help</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <!-- Placeholder for profile image -->
+                        <div style="width: 300px; height: 300px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                            <i class="fas fa-user-tie" style="font-size: 5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <div class="container">
+                <h2>Professional Experience</h2>
+                <p class="section-intro">Measurable business outcomes across AI innovation, enterprise architecture, and full-stack development.</p>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">AI Engineer III</div>
+                            <div class="exp-company">Faros AI | San Francisco Bay Area, CA</div>
+                            <div class="exp-location">06/2023 - Present</div>
+                        </div>
+                        <div class="exp-date">Current</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Delivered unified AI model auditing platform <strong>reduced validation time by 45%</strong></li>
+                            <li>Built React/Next.js dashboards with Django/GraphQL backends for AI quality metrics</li>
+                            <li>Improved data-access speed by <strong>30%</strong> through query optimization and caching</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Software Engineer III</div>
+                            <div class="exp-company">Meaningful Gigs | Boston, MA</div>
+                            <div class="exp-location">11/2021 - 06/2023</div>
+                        </div>
+                        <div class="exp-date">1.5 Years</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li><strong>Reduced deployment cycles by 40%</strong> through automated API compliance checks</li>
+                            <li>Built Python/Django/Flask APIs for 300+ microservices governance with OpenAPI specifications</li>
+                            <li>Implemented CI/CD with Jenkins, GitHub Actions, and Terraform</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Full Stack Developer</div>
+                            <div class="exp-company">LibData | Auburn, AL</div>
+                            <div class="exp-location">01/2019 - 10/2021</div>
+                        </div>
+                        <div class="exp-date">2.8 Years</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Achieved <strong>99.9% platform uptime</strong> across React/Next.js and Django REST Framework SaaS products</li>
+                            <li>Integrated Stripe, Twilio, and OpenAI APIs with secure token management</li>
+                            <li>Refactored monolithic systems into modular Django microservices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Software Developer</div>
+                            <div class="exp-company">Arius | Montgomery, AL</div>
+                            <div class="exp-location">06/2016 - 11/2018</div>
+                        </div>
+                        <div class="exp-date">2.5 Years</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Reduced data audit time by <strong>35%</strong> with Django-based internal tools and automated ETL</li>
+                            <li>Supported legacy Java to Python microservice migration improved maintainability and reduced compute costs</li>
+                            <li>Implemented TDD practices increased code coverage and reduced production incidents</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 4rem;">Project Outcomes</h2>
+                <p class="section-intro">Delivering measurable business outcomes across enterprise AI systems, automation, and scalable products.</p>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">AI Department Leadership</div>
+                            <div class="exp-company">Founding Engineer → 8 Developers</div>
+                        </div>
+                        <div class="exp-date">Team Growth</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Built AI Recommendations for Flights, Hotels & Full Trip serving <strong>4,200 enterprise users</strong></li>
+                            <li>Launched <strong> Copilot</strong> – voice-powered AI booking assistant featured in Phocuswright 2025</li>
+                            <li>Reduced AI costs by <strong>75%</strong> and latency by <strong>90%</strong> with dynamic caching and model optimization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">DevOps Automation</div>
+                            <div class="exp-company">Multi-vendor/cloud Infrastructure</div>
+                        </div>
+                        <div class="exp-date">Automation</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Engineered complete DevOps automations on AWS with load balancing across multiple vendors</li>
+                            <li>Built end-to-end testing pipelines and data cleaning ETL workflows</li>
+                            <li>Implemented observability via Prometheus-Grafana Stack with log rotation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Visa Intelligence Platform</div>
+                            <div class="exp-company">Cross-border Travel B2B</div>
+                        </div>
+                        <div class="exp-date">AI Agents</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Leveraged AI agents to streamline cross-border travel for B2B clients</li>
+                            <li>Automated web crawler for .gov sites with AI-driven data extraction</li>
+                            <li>Delivered smarter inventory management with version control systems</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Contract Lifecycle Management</div>
+                            <div class="exp-company">Enterprise CLM Systems</div>
+                        </div>
+                        <div class="exp-date">Quality & Security</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Engineered CLM systems using Python/Django following SOLID principles</li>
+                            <li>Leveraged LLMs for full codebase retrieval <strong>10x productivity boost</strong></li>
+                            <li>Developed Playwright automated testing eliminated manual QA for critical scenarios</li>
+                            <li>Reported security vulnerabilities; collaborated with stakeholders to achieve <strong>AI-ready</strong> application status</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Website Chatbot Platform</div>
+                            <div class="exp-company">AI Customer Support</div>
+                        </div>
+                        <div class="exp-date">Customer Experience</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Created chatbot crawling full websites using OpenAI ChatGPT API and ChromaDB</li>
+                            <li>Delivered instant FAQ/Documentation answers using FastAPI backend</li>
+                            <li>Established first-line support system reducing support ticket volume</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">GenAI DevOps Platform</div>
+                            <div class="exp-company">StableDiffusion Deployment</div>
+                        </div>
+                        <div class="exp-date">Scalable AI</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Deployed StableDiffusion model on GPU server with 4K upscale capabilities</li>
+                            <li>Built complete toolkit: inpainting, text-to-image, image format converter</li>
+                            <li>Achieved horizontal scalability up to 3 machines for increased demand</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Healthcare Analytics Platform</div>
+                            <div class="exp-company">HIPAA-compliant Multi-tenant</div>
+                        </div>
+                        <div class="exp-date">Enterprise Healthcare</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Developed HIPAA-compliant, cloud-based multi-tenant analytics platform</li>
+                            <li>Migrated to optimal database schema with 100+ key-value attributes across 10+ tables</li>
+                            <li>Implemented secure authentication (Email OTP/JWT) with RBAC for 4 user role levels</li>
+                            <li>Integrated PowerBI analytics reports with Azure DevOps CI/CD pipeline</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Mobile Plan Comparison Platform</div>
+                            <div class="exp-company">24x7mobiles.co.uk</div>
+                        </div>
+                        <div class="exp-date">High-Traffic Consumer</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Built platform comparing <strong>100,000+ mobile plans</strong> with sub-second load times, SEO-optimized</li>
+                            <li>Created CSV-based ETL pipeline into MongoDB with automated daily refresh</li>
+                            <li>Achieved instant client-side filtering through smart caching strategies</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Service Marketplace</div>
+                            <div class="exp-company">Government-funded Startup</div>
+                        </div>
+                        <div class="exp-date">End-to-End Delivery</div>
+                    </div>
+                    <div class="exp-details">
+                        <ul>
+                            <li>Built complete marketplace serving <strong>100+ verified professionals</strong></li>
+                            <li>Cut onboarding time by <strong>60%</strong> (12→5 steps) using AI-powered KYC verification</li>
+                            <li>Processed <strong>200+ real-world service orders</strong> with zero payment failures via Stripe</li>
+                            <li>Delivered production-ready platform as sole developer from architecture to deployment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" style="background-color: #f0f9ff;">
+            <div class="container">
+                <h2>Technical Skills</h2>
+                <p class="section-intro">Comprehensive expertise across the full technology stack, from backend systems to frontend interfaces and DevOps.</p>
+
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4><i class="fas fa-server"></i> Backend Development</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag primary">Python</span>
+                            <span class="skill-tag primary">Django</span>
+                            <span class="skill-tag primary">Django REST Framework</span>
+                            <span class="skill-tag">Flask</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4><i class="fas fa-desktop"></i> Frontend Development</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag primary">React</span>
+                            <span class="skill-tag primary">Next.js</span>
+                            <span class="skill-tag">Vue</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                            <span class="skill-tag">HTML5/CSS3</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4><i class="fas fa-plug"></i> APIs & Integrations</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag primary">RESTful API</span>
+                            <span class="skill-tag primary">GraphQL</span>
+                            <span class="skill-tag">JSON</span>
+                            <span class="skill-tag">OpenAPI/Swagger</span>
+                            <span class="skill-tag">API Design</span>
+                            <span class="skill-tag">Postman</span>
+                            <span class="skill-tag">JSON Schema</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4><i class="fas fa-database"></i> Databases</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag primary">PostgreSQL</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Oracle</span>
+                            <span class="skill-tag">SQLite</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">NoSQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4><i class="fas fa-cloud"></i> Cloud & DevOps</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag primary">AWS</span>
+                            <span class="skill-tag primary">Docker</span>
+                            <span class="skill-tag primary">Kubernetes</span>
+                            <span class="skill-tag">GCP</span>
+                            <span class="skill-tag">Jenkins</span>
+                            <span class="skill-tag">GitHub Actions</span>
+                            <span class="skill-tag">Terraform</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4><i class="fas fa-robot"></i> AI & Data Engineering</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag primary">Machine Learning API</span>
+                            <span class="skill-tag primary">Model Auditing</span>
+                            <span class="skill-tag">AI Tooling</span>
+                            <span class="skill-tag">Apache Spark</span>
+                            <span class="skill-tag">Data Pipelines</span>
+                            <span class="skill-tag">ETL Processes</span>
+                            <span class="skill-tag">RAG Systems</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How I Help Clients -->
+        <section id="services">
+            <div class="container">
+                <h2>How I Help Your Business</h2>
+                <p class="section-intro">Delivering measurable outcomes through AI innovation, automation, and scalable architecture.</p>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Reduce AI Costs by 75%</h3>
+                        <p>Dynamic caching, model optimization, and Prometheus-Grafana observability. Cut latency by 90% while maintaining high-performance AI operations.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Scale AI Teams</h3>
+                        <p>From founding engineer to 8-person AI department. Built products serving <strong>4,200+ enterprise users</strong>. Voice-powered AI booking assistant featured in Phocuswright 2025.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>10x Faster Development</h3>
+                        <p>LLM-powered codebase retrieval, automated QA with Playwright. Pinpoint issue identification and effective bug triages for maximum developer productivity.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Automated Support Systems</h3>
+                        <p>OpenAI-powered chatbots crawling full websites. Instant FAQ responses using ChromaDB and FastAPI. Reduce support costs while improving UX.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>HIPAA & Security Compliance</h3>
+                        <p>HIPAA-compliant multi-tenant platforms, secure AI inference with private cloud options. Zero payment failures on 200+ real-world orders.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>60% Faster Onboarding</h3>
+                        <p>AI-powered KYC verification, smart document parsing. Cut onboarding from 12→5 steps. Increase conversion rates and accelerate time-to-value.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Specialties -->
+        <section id="specialties">
+            <div class="container">
+                <h2>Technical Specialties</h2>
+                <p class="section-intro">Proven expertise delivering measurable business outcomes across enterprise AI, automation, and scalable architecture.</p>
+
+                <div class="specialties">
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-rocket specialty-icon"></i>
+                            <h3>AI Department Founding & Scaling</h3>
+                        </div>
+                        <p>Built AI department from founding engineer to 8-person team. Delivered AI Recommendations for Flights, Hotels & Full Trip serving <strong>4,200 enterprise users</strong>. Launched  Copilot voice-powered AI booking assistant featured in Phocuswright 2025. Reduced overall AI costs by <strong>75%</strong> and latency by <strong>90%</strong> through dynamic caching, model optimization, and Prometheus-Grafana observability stack.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-cogs specialty-icon"></i>
+                            <h3>DevOps Automation & Multi-Cloud</h3>
+                        </div>
+                        <p>Scripted complete DevOps automations on AWS with end-to-end testing, data cleaning ETL pipelines, and multi-vendor/cloud integrations with load balancing. Eliminated manual operations improving deployment velocity and operational efficiency.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-passport specialty-icon"></i>
+                            <h3>Visa Intelligence & Agent Systems</h3>
+                        </div>
+                        <p>Engineered visa intelligence platform leveraging AI agents to streamline cross-border travel for B2B users. Built automated web crawler for .gov sites with AI-driven data extraction, delivering smarter inventory management and version control.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-shield-alt specialty-icon"></i>
+                            <h3>Security & AI Readiness</h3>
+                        </div>
+                        <p>Identified and reported security vulnerabilities in data leakage and access control. Collaborated across frontend, backend, and QA teams to make applications <strong>AI-ready</strong>. Built enterprise Contract Lifecycle Management (CLM) systems using Python/Django following SOLID principles, coordinating with distributed teams in Philippines.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-brain specialty-icon"></i>
+                            <h3>LLM-Powered Development Tools</h3>
+                        </div>
+                        <p>Leveraged LLMs for full codebase retrieval, enabling pinpoint issue identification and effective bug triages. Delivered <strong>10x productivity boost</strong> for all developers. Built automated testing suites with Playwright eliminating manual QA for critical user scenarios including onboarding, e-signature process, and PDF generation.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-comments specialty-icon"></i>
+                            <h3>Website Chatbot Platform</h3>
+                        </div>
+                        <p>Created AI chatbot platform using OpenAI ChatGPT API, ChromaDB, and FastAPI. Bot crawls full website to answer FAQs and documentation queries, significantly enhancing user experience and establishing first-line automated support reducing support costs.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-image specialty-icon"></i>
+                            <h3>GenAI DevOps & Image Processing</h3>
+                        </div>
+                        <p>Deployed StableDiffusion model on GPU server with 4K upscale capabilities, inpainting, text-to-image, and format conversion tools. Achieved horizontal scalability up to 3 machines for increased demand, delivering enterprise-grade image generation infrastructure.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-hospital specialty-icon"></i>
+                            <h3>Healthcare Analytics Platform</h3>
+                        </div>
+                        <p>Developed <strong>HIPAA-compliant</strong>, multi-tenant cloud-based healthcare analytics platform. Implemented robust database specification migrating to optimal schema with 100+ key-value attributes across 10+ tables. Built secure authentication (Email OTP/JWT) with RBAC for 4 user role levels. Integrated PowerBI analytics with Azure DevOps CI/CD pipeline.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-mobile-alt specialty-icon"></i>
+                            <h3>High-Traffic Consumer Platforms</h3>
+                        </div>
+                        <p>Developed 24x7mobiles.co.uk comparing <strong>100,000+ mobile plans</strong> with instant client-side filtering and caching, optimized for SEO with sub-second load times. Built CSV-based ETL pipeline into MongoDB with daily cron job for automated refresh. Deployed and maintained platform on AWS with superior user experience.</p>
+                    </div>
+
+                    <div class="specialty-item">
+                        <div class="specialty-header">
+                            <i class="fas fa-store specialty-icon"></i>
+                            <h3>Service Marketplace Architecture</h3>
+                        </div>
+                        <p>Built complete service marketplace from scratch customer app, contractor portal, admin dashboard serving <strong>100+ verified service professionals</strong>. Cut user onboarding time by <strong>60%</strong> (12→5 steps) using smart document parsing and AI-powered KYC verification. Processed <strong>200+ real-world service orders</strong> with zero payment failures using Stripe integration. Delivered production-ready platform as sole developer for government-funded startup.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Simple animation for experience cards on scroll
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all experience and service cards
+            document.querySelectorAll('.experience-card, .service-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        </script>
+    </body>
+
+</html>
